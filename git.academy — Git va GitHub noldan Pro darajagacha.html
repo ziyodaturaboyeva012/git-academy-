@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>git.academy — Git va GitHub noldan Pro darajagacha</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d1117;--card:rgba(255,255,255,.04);--bd:#30363d;--tx:#e6edf3;--mu:#8b949e;--g:#3fb950;--b:#58a6ff;--r:#f85149;--y:#d29922;--mono:'JetBrains Mono','Fira Code',ui-monospace,monospace;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100%;background:radial-gradient(900px 380px at 85% -10%,rgba(88,166,255,.13),transparent),radial-gradient(700px 300px at 0% 0%,rgba(63,185,80,.08),transparent),var(--bg);color:var(--tx);font:15px/1.65 Inter,system-ui,sans-serif}
+code{font-family:var(--mono);font-size:.88em;background:rgba(110,118,129,.25);padding:1px 6px;border-radius:5px}
+.top{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--bd);backdrop-filter:blur(10px)}
+.logo{font:600 17px var(--mono);letter-spacing:-.3px}.logo b{color:var(--g)}
+.hud{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mu)}
+.hud b{color:var(--tx)}
+.xpb{width:130px;height:6px;border-radius:9px;background:#21262d;overflow:hidden;display:inline-block;vertical-align:middle;margin:0 6px}
+.xpb u{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--b));transition:width .5s}
+.app{display:grid;grid-template-columns:240px minmax(0,1fr) minmax(0,1.1fr);gap:14px;padding:14px;max-width:1560px;margin:auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;backdrop-filter:blur(8px)}
+.nav{padding:10px;display:flex;flex-direction:column;gap:6px;align-self:start}
+.mod{display:flex;gap:10px;align-items:center;text-align:left;width:100%;background:none;border:1px solid transparent;color:var(--tx);padding:9px;border-radius:9px;font:inherit;font-size:13px;cursor:pointer}
+.mod:hover{background:rgba(255,255,255,.05)}.mod.on{border-color:var(--g);background:rgba(63,185,80,.08)}
+.mod[disabled]{opacity:.45;cursor:not-allowed}
+.num{flex:none;width:26px;height:26px;border-radius:7px;border:1px solid var(--bd);display:grid;place-items:center;font:600 12px var(--mono);color:var(--g)}
+.mod b{display:block;font-weight:600;line-height:1.3}
+.mod i{display:block;height:4px;background:#21262d;border-radius:4px;margin-top:5px;overflow:hidden}
+.mod i u{display:block;height:100%;background:var(--g);transition:width .4s}
+.mod small{color:var(--mu)}
+.les{padding:22px 24px;align-self:start}
+.les h1{font-size:25px;line-height:1.25;margin:2px 0 12px;letter-spacing:-.5px}
+.les h3{font-size:14px;margin:22px 0 8px;color:var(--b);font-weight:600}
+.tag{font:600 12px var(--mono);color:var(--g)}
+.les p,.les li{max-width:68ch}.les ul{padding-left:20px}
+.zones{display:flex;gap:8px;align-items:stretch;margin:12px 0;flex-wrap:wrap}
+.zones div{flex:1;min-width:120px;border:1px dashed var(--bd);border-radius:10px;padding:10px;font-size:13px}
+.zones div b{display:block;font-family:var(--mono);color:var(--g);font-size:12px}
+.zones span{align-self:center;color:var(--mu);font:12px var(--mono)}
+table{border-collapse:collapse;font-size:13px;width:100%}td,th{border-bottom:1px solid var(--bd);padding:7px 8px;text-align:left;vertical-align:top}th{color:var(--mu);font-weight:600}
+.tk{list-style:none;padding:0!important;margin:0}
+.tk li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px solid rgba(48,54,61,.5)}
+.ck{flex:none;width:18px;height:18px;border:1.5px solid var(--bd);border-radius:5px;margin-top:3px;display:grid;place-items:center}
+.dn .ck{background:var(--g);border-color:var(--g)}.dn .ck::after{content:"";width:4px;height:8px;border:solid #04170a;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.dn>span:last-child{color:var(--mu);text-decoration:line-through}
+.btn,.opt{font:inherit;font-size:14px;color:var(--tx);background:rgba(255,255,255,.05);border:1px solid var(--bd);border-radius:8px;padding:8px 14px;cursor:pointer;transition:border-color .15s,background .15s}
+.btn:hover,.opt:hover{border-color:var(--b)}.btn{margin-top:12px}
+.btn:focus-visible,.opt:focus-visible,.mod:focus-visible,#in:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}
+.opt.ok{border-color:var(--g);background:rgba(63,185,80,.12)}.opt.no{border-color:var(--r);background:rgba(248,81,73,.1)}
+.col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.term{overflow:hidden}
+.th{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--bd);font:12px var(--mono);color:var(--mu)}
+.th i{width:10px;height:10px;border-radius:50%;background:#30363d}.th button{margin-left:auto;background:none;border:1px solid var(--bd);color:var(--mu);border-radius:6px;font:11px var(--mono);padding:3px 8px;cursor:pointer}
+#T{height:300px;overflow:auto;padding:10px 14px;font:13px/1.55 var(--mono);white-space:pre-wrap;word-break:break-word}
+.ln.cm{color:var(--tx)}.ln.ok{color:var(--g)}.ln.er{color:var(--r)}.ln.mu{color:var(--mu)}.ln.wr{color:var(--y)}
+.pl{display:flex;gap:8px;padding:8px 14px 12px;font:13px var(--mono);border-top:1px solid var(--bd)}
+.pl span{color:var(--g);white-space:nowrap}
+#in{flex:1;min-width:0;background:none;border:0;color:var(--tx);font:inherit;outline:0}
+.gh{padding:9px 14px;border-bottom:1px solid var(--bd);font:12px var(--mono);color:var(--mu)}
+#g{overflow-x:auto;min-height:190px}#g svg{display:block}
+.emp{padding:60px 20px;text-align:center;color:var(--mu);font-size:13px}
+.pop{animation:pop .5s cubic-bezier(.2,1.5,.4,1);transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{opacity:0;transform:scale(.2)}}
+.hs{font:10px var(--mono);fill:var(--mu)}.ms{font:10px Inter,sans-serif;fill:#c9d1d9}.pt{font:600 11px var(--mono)}
+.toast{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#0f2a17;border:1px solid var(--g);color:#aff5bd;padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;transform:translateY(12px);transition:.3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:none}
+.soon{padding:12px;font-size:12px;color:var(--mu);border-top:1px solid var(--bd);margin-top:6px}
+@media(max-width:1100px){.app{grid-template-columns:1fr}.nav{flex-direction:row;overflow-x:auto}.mod{min-width:190px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo"><b>git</b>.academy</div>
+  <div class="hud"><span id="rk"></span><span><span class="xpb"><u id="xb"></u></span><b id="xp">0</b> XP</span><span>Streak: <b id="st">1</b> kun</span></div>
+</header>
+<main class="app">
+  <nav class="card nav" id="nav" aria-label="Modullar"></nav>
+  <article class="card les" id="les"></article>
+  <section class="col">
+    <div class="card term">
+      <div class="th"><i></i><i></i><i></i><span>&nbsp;loyiha — simulyator</span><button onclick="reset()">Qayta boshlash</button></div>
+      <div id="T" onclick="document.getElementById('in').focus()"></div>
+      <div class="pl"><span id="pm"></span><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal buyrug‘i" placeholder="help"></div>
+    </div>
+    <div class="card"><div class="gh">Jonli Git graf — har buyruqdan keyin yangilanadi</div><div id="g"></div></div>
+  </section>
+</main>
+<div class="toast" id="ts"></div>
+<script>
+const $=s=>document.querySelector(s);
+const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const LS='gitacademy.v1';
+let P={xp:0,done:{},streak:1,last:''};
+try{const s=localStorage.getItem(LS);if(s)P=Object.assign(P,JSON.parse(s))}catch(e){}
+function save(){try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}}
+(function(){const t=new Date().toISOString().slice(0,10);if(P.last!==t){const d=P.last?Math.round((new Date(t)-new Date(P.last))/864e5):0;P.streak=d===1?P.streak+1:1;P.last=t;save()}})();
+
+/* ---------- Git dvigateli ---------- */
+let S,H=[],seen=new Set(),hist=[],hi=0;
+const fresh=()=>({init:0,seq:0,C:{},B:{},head:'main',det:0,wd:{},idx:{},mg:null});
+const hid=()=>{let h='';for(let i=0;i<7;i++)h+='0123456789abcdef'[Math.random()*16|0];return h};
+const hd=()=>S.det?S.head:(S.B[S.head]||null);
+const tr=i=>i?S.C[i].tree:{};
+const same=(a,b)=>{for(const x of new Set([...Object.keys(a),...Object.keys(b)]))if(a[x]!==b[x])return false;return true};
+function mkc(msg,par,tree){const id=hid();S.C[id]={id,msg,par,tree:{...tree},n:++S.seq};return id}
+function setHead(id){if(S.det)S.head=id;else S.B[S.head]=id}
+function load(t){const keep={};for(const k in S.wd)if(!has(S.idx,k))keep[k]=S.wd[k];S.wd={...keep,...t};S.idx={...t}}
+function dirty(){const w={};for(const k in S.idx)if(has(S.wd,k))w[k]=S.wd[k];return !same(w,S.idx)||!same(S.idx,tr(hd()))}
+function anc(id){const s=new Set(),st=[id];while(st.length){const i=st.pop();if(!i||s.has(i))continue;s.add(i);st.push(...S.C[i].par)}return s}
+function rf(r){r=r||'HEAD';const m=r.match(/^HEAD(?:~(\d+))?$/);if(m){let i=hd();for(let k=0;k<(+m[1]||0);k++){if(!i)return null;i=S.C[i].par[0]}return i||null}
+  if(has(S.B,r))return S.B[r];const c=Object.keys(S.C).filter(x=>x.startsWith(r));return r.length>=4&&c.length===1?c[0]:null}
+function deco(id){const d=[];if(!S.det&&S.B[S.head]===id)d.push('HEAD -> '+S.head);if(S.det&&S.head===id)d.push('HEAD');for(const b in S.B)if(S.B[b]===id&&!(b===S.head&&!S.det))d.push(b);return d.length?' ('+d.join(', ')+')':''}
+function reach(){const s=new Set();Object.values(S.B).forEach(i=>anc(i).forEach(x=>s.add(x)));if(S.det)anc(S.head).forEach(x=>s.add(x));return [...s].sort((a,b)=>S.C[a].n-S.C[b].n)}
+
+const HELP=['Mavjud buyruqlar:','  echo "matn" > fayl   fayl yaratish (>> bilan qo‘shish)','  touch, ls, cat, rm, clear','  git init | status | add | commit -m | commit -am | commit --amend','  git log --oneline | diff [--staged]','  git branch [nom] | switch [-c] nom | checkout nom|hash','  git merge nom | merge --abort','  git reset --soft|--mixed|--hard HEAD~1 | revert HEAD','5–8 modullardagi buyruqlar (remote, stash, tag...) keyingi qismda qo‘shiladi.'];
+
+function run(line){
+  const o=[],p=(t,c)=>o.push([t,c||'']),er=t=>{p(t,'er');return 0};
+  const a=(line.match(/"[^"]*"|'[^']*'|\S+/g)||[]).map(x=>/^["']/.test(x)?x.slice(1,-1):x);
+  const c=a[0];let ok=1;
+  if(!c)return{o,ok:0};
+  if(c==='clear')return{o,ok:1,clr:1};
+  if(c==='help'){HELP.forEach(l=>p(l,'mu'))}
+  else if(c==='echo'){
+    let ix=a.findIndex(x=>x==='>'||x==='>>');
+    if(ix<0)p(a.slice(1).join(' '));
+    else if(!a[ix+1])ok=er('Fayl nomi yo‘q: echo "matn" > fayl.txt');
+    else{const txt=a.slice(1,ix).join(' '),f=a[ix+1];S.wd[f]=(a[ix]==='>>'&&has(S.wd,f))?(S.wd[f]+'\n'+txt):txt}
+  }
+  else if(c==='touch'){if(!a[1])ok=er('touch fayl.txt');else S.wd[a[1]]=has(S.wd,a[1])?S.wd[a[1]]:''}
+  else if(c==='ls'){p(Object.keys(S.wd).join('  ')||'(papka bo‘sh)','mu')}
+  else if(c==='cat'){if(!has(S.wd,a[1]))ok=er('cat: fayl topilmadi');else S.wd[a[1]].split('\n').forEach(l=>p(l))}
+  else if(c==='rm'){if(!has(S.wd,a[1]))ok=er('rm: fayl topilmadi');else delete S.wd[a[1]]}
+  else if(c!=='git')ok=er('Noma’lum buyruq: '+c+'. help yozib ko‘r.');
+  else{
+    const g=a[1],r=a.slice(2);
+    if(g==='--version')p('git version 2.43.0','mu');
+    else if(g==='init'){if(S.init)ok=er('Repozitoriy allaqachon yaratilgan.');else{S.init=1;p('Bo‘sh Git repozitoriy yaratildi (yashirin .git/ papka).','ok')}}
+    else if(!S.init)ok=er('fatal: bu Git repozitoriy emas. Avval git init yoz.');
+    else if(g==='status'){
+      const h=tr(hd()),st=[],us=[],un=[];
+      for(const k in S.idx)if(S.idx[k]!==h[k])st.push((has(h,k)?'o‘zgargan:  ':'yangi fayl: ')+k);
+      for(const k in h)if(!has(S.idx,k))st.push('o‘chirilgan: '+k);
+      for(const k in S.idx){if(!has(S.wd,k))us.push('o‘chirilgan: '+k);else if(S.wd[k]!==S.idx[k])us.push('o‘zgargan:  '+k)}
+      for(const k in S.wd)if(!has(S.idx,k))un.push(k);
+      p(S.det?'HEAD detached: '+S.head:'Branch: '+S.head);
+      if(S.mg)p('Merge davom etmoqda: konfliktni tuzat, git add va git commit qil.','wr');
+      if(!hd())p('Hali commit yo‘q.','mu');
+      if(st.length){p('Commitga tayyor (Staging Area):','ok');st.forEach(x=>p('   '+x,'ok'))}
+      if(us.length){p('Staging’ga olinmagan o‘zgarishlar (Working Directory):','er');us.forEach(x=>p('   '+x,'er'))}
+      if(un.length){p('Kuzatilmayotgan fayllar (untracked):','er');un.forEach(x=>p('   '+x,'er'))}
+      if(!st.length&&!us.length&&!un.length)p('Hammasi toza: commit qiladigan narsa yo‘q.','mu');
+    }
+    else if(g==='add'){
+      if(!r.length)ok=er('Nimani qo‘shay? git add . yoki git add fayl');
+      else{const names=r.some(x=>x==='.'||x==='-A')?[...new Set([...Object.keys(S.wd),...Object.keys(S.idx)])]:r.filter(x=>x[0]!=='-');
+        for(const k of names){if(has(S.wd,k))S.idx[k]=S.wd[k];else if(has(S.idx,k))delete S.idx[k];else{ok=er("fatal: '"+k+"' topilmadi");break}}}
+    }
+    else if(g==='commit'){
+      let m=null,am=0,amend=0;
+      r.forEach((x,i)=>{if(x==='-m'||x==='-am'){m=r[i+1];if(x==='-am')am=1}else if(x==='-a')am=1;else if(x==='--amend')amend=1});
+      if(am)for(const k of Object.keys(S.idx)){if(has(S.wd,k))S.idx[k]=S.wd[k];else delete S.idx[k]}
+      const h=hd();
+      if(amend){
+        if(!h)ok=er('Amend qilish uchun commit yo‘q.');
+        else{const old=S.C[h],id=mkc(m||old.msg,old.par,S.idx);setHead(id);p('['+(S.det?'HEAD':S.head)+' '+id+'] '+(m||old.msg)+' (amend)','ok')}
+      }else if(S.mg&&(Object.values(S.wd).concat(Object.values(S.idx)).some(v=>v.includes('<<<<<<<'))))ok=er('Konflikt markerlari (<<<<<<<) hali qolgan. Faylni tuzat va git add qil.');
+      else if(S.mg&&Object.keys(S.idx).some(k=>S.wd[k]!==S.idx[k]))ok=er('Tuzatilgan faylni git add bilan staging’ga ol.');
+      else if(!S.mg&&same(S.idx,tr(h)))ok=er('Commit qiladigan narsa yo‘q. Avval git add qil.');
+      else if(m==null)ok=er('Commit xabari kerak: git commit -m "nima qilding"');
+      else{const id=mkc(m,S.mg?[h,S.mg.other]:(h?[h]:[]),S.idx);setHead(id);
+        if(S.mg){S.mg=null;H.push('#resolved')}
+        p('['+(S.det?'HEAD':S.head)+' '+id+'] '+m,'ok')}
+    }
+    else if(g==='log'){
+      if(!hd())ok=er('Hali commit yo‘q.');
+      else[...anc(hd())].sort((x,y)=>S.C[y].n-S.C[x].n).forEach(i=>p(i+deco(i)+' '+S.C[i].msg))
+    }
+    else if(g==='diff'){
+      const stg=r.includes('--staged'),A=stg?tr(hd()):S.idx,B=stg?S.idx:S.wd;let n=0;
+      for(const k of new Set([...Object.keys(A),...Object.keys(B)])){
+        if(!stg&&!has(S.idx,k))continue;
+        if(A[k]!==B[k]){n++;p('diff --git a/'+k+' b/'+k,'mu');if(has(A,k))A[k].split('\n').forEach(l=>p('- '+l,'er'));if(has(B,k))B[k].split('\n').forEach(l=>p('+ '+l,'ok'))}}
+      if(!n)p('O‘zgarish yo‘q.','mu');
+    }
+    else if(g==='branch'){
+      const n=r.filter(x=>x[0]!=='-')[0];
+      if(r[0]==='-d'||r[0]==='-D'){
+        if(!has(S.B,r[1]))ok=er('Branch topilmadi.');else if(r[1]===S.head&&!S.det)ok=er('Hozirgi branchni o‘chirib bo‘lmaydi.');else{delete S.B[r[1]];p('Branch o‘chirildi: '+r[1],'ok')}
+      }else if(!n){Object.keys(S.B).forEach(b=>p((b===S.head&&!S.det?'* ':'  ')+b,b===S.head&&!S.det?'ok':''));if(!Object.keys(S.B).length)p('(branch yo‘q: avval birinchi commitni qil)','mu')}
+      else if(!hd())ok=er('Avval kamida bitta commit kerak.');
+      else if(has(S.B,n))ok=er('Bunday branch bor: '+n);
+      else S.B[n]=hd();
+    }
+    else if(g==='switch'||g==='checkout'){
+      let nb=0,t=null;r.forEach(x=>{if(x==='-c'||x==='-b')nb=1;else if(x[0]!=='-')t=x});
+      if(!t)ok=er('Qaysi branchga o‘tamiz?');
+      else if(nb){if(!hd())ok=er('Avval commit kerak.');else if(has(S.B,t))ok=er('Bunday branch bor: '+t);else{S.B[t]=hd();S.head=t;S.det=0;p('Yangi branch ochildi va unga o‘tildi: '+t,'ok')}}
+      else if(dirty())ok=er('Saqlanmagan o‘zgarishlar bor. Avval commit qil (yoki git stash — 7-modul).');
+      else if(has(S.B,t)){S.head=t;S.det=0;load(tr(S.B[t]));p("'"+t+"' branchiga o‘tildi",'ok')}
+      else{const id=g==='checkout'?rf(t):null;
+        if(id){S.head=id;S.det=1;load(tr(id));p('Detached HEAD: '+id+'. Bu vaqt mashinasi: bu yerda commit qilma!','wr')}
+        else ok=er("'"+t+"' topilmadi.")}
+    }
+    else if(g==='merge'){
+      const nm=r[0];
+      if(nm==='--abort'){if(!S.mg)ok=er('Bekor qiladigan merge yo‘q.');else{S.mg=null;S.wd={...S.wd,...tr(hd())};S.idx={...tr(hd())};p('Merge bekor qilindi.','wr')}}
+      else if(!nm||!has(S.B,nm))ok=er('Qaysi branchni merge qilamiz? Branch topilmadi.');
+      else if(S.det)ok=er('Detached HEAD holatida merge qilma.');
+      else if(dirty())ok=er('Avval o‘zgarishlarni commit qil.');
+      else{
+        const cur=hd(),tg=S.B[nm];
+        if(anc(cur).has(tg))p('Allaqachon yangilangan (Already up to date).','mu');
+        else if(anc(tg).has(cur)){S.B[S.head]=tg;load(tr(tg));p('Fast-forward: '+S.head+' oldinga siljidi, yangi commit yaratilmadi.','ok')}
+        else{
+          const A=anc(cur),vis=new Set(),q=[tg];let base=null;
+          while(q.length){const i=q.shift();if(vis.has(i))continue;vis.add(i);if(A.has(i)){base=i;break}q.push(...S.C[i].par)}
+          const b=tr(base),oo=tr(cur),t=tr(tg),res={},cf=[],wdn={};
+          for(const k of new Set([...Object.keys(b),...Object.keys(oo),...Object.keys(t)])){
+            let v;
+            if(oo[k]===t[k])v=oo[k];else if(oo[k]===b[k])v=t[k];else if(t[k]===b[k])v=oo[k];
+            else{cf.push(k);v=oo[k];wdn[k]='<<<<<<< HEAD\n'+(oo[k]??'')+'\n=======\n'+(t[k]??'')+'\n>>>>>>> '+nm}
+            if(v!==undefined)res[k]=v}
+          if(!cf.length){const id=mkc("Merge branch '"+nm+"'",[cur,tg],res);S.B[S.head]=id;load(res);p('Merge commit yaratildi: '+id,'ok')}
+          else{S.idx={...res};S.wd={...S.wd,...res,...wdn};S.mg={other:tg,name:nm};
+            cf.forEach(k=>p('CONFLICT: '+k+' faylini ikkala tomon ham o‘zgartirgan','er'));
+            p('cat '+cf[0]+' bilan ko‘r, markerlarni echo bilan qayta yozib tuzat, so‘ng git add va git commit.','wr')}
+        }
+      }
+    }
+    else if(g==='reset'){
+      const mode=r.includes('--hard')?'h':r.includes('--soft')?'s':'m',t=r.find(x=>x[0]!=='-')||'HEAD',id=rf(t);
+      if(!id)ok=er('Bunday commit topilmadi: '+t);
+      else{const old=S.idx;setHead(id);S.mg=null;
+        if(mode!=='s')S.idx={...tr(id)};
+        if(mode==='h'){const keep={};for(const k in S.wd)if(!has(old,k))keep[k]=S.wd[k];S.wd={...keep,...tr(id)}}
+        p('HEAD endi '+id+' da. '+(mode==='s'?'Fayllar va staging saqlandi.':mode==='m'?'Staging tozalandi, fayllar saqlandi.':'Fayllar ham shu commitga qaytarildi (ehtiyot bo‘l!).'),mode==='h'?'wr':'ok')}
+    }
+    else if(g==='revert'){
+      const id=rf(r.find(x=>x[0]!=='-')||'HEAD');
+      if(!id)ok=er('Commit topilmadi.');
+      else if(dirty())ok=er('Avval o‘zgarishlarni commit qil.');
+      else{
+        const c=S.C[id],pt=tr(c.par[0]),cu=tr(hd()),res={...cu};let bad=0;
+        for(const k of new Set([...Object.keys(c.tree),...Object.keys(pt)])){if(c.tree[k]!==pt[k]){if(cu[k]!==c.tree[k]){bad=1;break}if(pt[k]===undefined)delete res[k];else res[k]=pt[k]}}
+        if(bad)ok=er('Revert konflikt beradi: fayl keyinroq yana o‘zgartirilgan.');
+        else{const nid=mkc('Revert "'+c.msg+'"',[hd()],res);setHead(nid);load(res);p('Teskari commit yaratildi: '+nid+' (tarix o‘chmadi, yangi qatlam qo‘shildi).','ok')}
+      }
+    }
+    else ok=er("git "+(g||'')+": bu buyruq hali simulyatorda yo‘q (5–8 modullar keyingi qismda).");
+  }
+  return{o,ok};
+}
+
+/* ---------- Dars mazmuni ---------- */
+const R=r=>h=>h.some(l=>r.test(l));
+const M=[
+{n:1,t:'Versiyalar nazorati arxitekturasi',
+th:`<p>Tasavvur qil: o‘yinda checkpoint yo‘q. Bossdan oldin o‘lding, hammasini noldan boshlaysan. Kodda ham shunday: <code>loyiha_v2_final_NEW</code> degan papkalar zanjiri qo‘lbola checkpoint, va u jamoada ishlamaydi.</p>
+<ul><li><b>Kim buzdi?</b> Papkada muallif ham, sabab ham yo‘q.</li><li><b>Bir-birining ustidan yozish.</b> Ikki dasturchi bitta faylni o‘zgartirsa, oxirgi saqlagan yutadi.</li><li><b>Orqaga qaytish.</b> «Kechagi ishlagan versiya» qaysi papka edi?</li></ul>
+<p><b>Git</b> har bir saqlashni <b>commit</b> sifatida yozadi: kim, qachon, nima uchun. Commitlar zanjir bo‘lib butun loyiha tarixini hosil qiladi. Uni Linus Torvalds 2005-yilda Linux yadrosi uchun yozgan.</p>`,
+tasks:[{t:'O‘ng tomondagi terminalga <code>git --version</code> yoz',ck:R(/^git --version$/)}],
+q:{q:'Uch dasturchi bitta faylni papka nusxalari bilan tahrirlasa, nima bo‘ladi?',o:['Kim nimani o‘zgartirgani noma’lum, fayllar bir-birining ustidan yoziladi','Kompyuter sekinlashadi','Fayl nomlari qisqarib ketadi'],a:0}},
+{n:2,t:'Git’ning 3 ta zonasi',
+th:`<p>Git’da fayl uchta joydan o‘tadi. Buni stol → savat → arxiv deb tasavvur qil:</p>
+<div class="zones"><div><b>Working Directory</b>kod yozadigan ish stoling</div><span>git add →</span><div><b>Staging Area</b>commitga tayyorlangan «savat»</div><span>git commit →</span><div><b>Local Repository</b><code>.git</code> ichidagi arxiv</div></div>
+<table><tr><th>Buyruq</th><th>Nima qiladi</th></tr><tr><td><code>git init</code></td><td>papkani repozitoriyga aylantiradi</td></tr><tr><td><code>git status</code></td><td>fayllar qaysi zonada ekanini ko‘rsatadi</td></tr><tr><td><code>git add .</code></td><td>o‘zgarishlarni savatga soladi</td></tr><tr><td><code>git commit -m "..."</code></td><td>savatni arxivga muhrlaydi</td></tr></table>
+<p>Nega savat kerak? Bitta commitga faqat mantiqan bog‘liq o‘zgarishlarni yig‘ish uchun: login tuzatishi bir commit, rang o‘zgarishi boshqa commit.</p>`,
+tasks:[{t:'<code>git init</code> bilan repozitoriy och',ck:R(/^git init$/)},{t:'Fayl yarat: <code>echo "Salom" > index.html</code>',ck:R(/^(echo .+ >>? \S+|touch \S+)$/)},{t:'<code>git status</code> bilan fayl holatini ko‘r',ck:R(/^git status$/)},{t:'Faylni savatga sol: <code>git add .</code>',ck:R(/^git add \S+/)},{t:'Commit qil: <code>git commit -m "Birinchi commit"</code>',ck:R(/^git commit .*-a?m\b/)}],
+q:{q:'Faylni o‘zgartirib <code>git add</code> qilding. U hozir qayerda?',o:['Working Directory’da','Staging Area’da','Local Repository’da'],a:1}},
+{n:3,t:'Tarixni boshqarish va xatolarni tuzatish',
+th:`<p>Tarix — Git’ning asosiy kuchi. Bug chiqdi: qachon va kim kiritganini topasan, kerak bo‘lsa orqaga qaytasan.</p>
+<table><tr><th>Buyruq</th><th>Vazifasi</th></tr><tr><td><code>git log --oneline</code></td><td>commitlar ro‘yxati, har biri bitta qatorda</td></tr><tr><td><code>git diff</code></td><td>nima o‘zgargani (qator-qator)</td></tr><tr><td><code>git checkout hash</code></td><td>vaqt mashinasi: eski holatni ko‘rish (detached HEAD)</td></tr><tr><td><code>git reset --soft HEAD~1</code></td><td>commitni bekor qiladi, o‘zgarishlar staging’da qoladi</td></tr><tr><td><code>git reset --hard HEAD~1</code></td><td>commit va o‘zgarishlarni butunlay yo‘qotadi</td></tr><tr><td><code>git revert HEAD</code></td><td>teskari yangi commit qo‘shadi, tarix saqlanadi</td></tr></table>
+<p><b>Qoida:</b> jamoa ko‘rgan commitga <code>reset</code> emas, <code>revert</code> ishlat. Reset tarixni qayta yozadi va jamoadoshlaringni chalkashtiradi. Graf o‘ng tomonda: <code>reset --hard</code> dan keyin tugun yo‘qolishini o‘z ko‘zing bilan ko‘r.</p>`,
+demo:['git init','echo "v1" > app.js','git add .','git commit -m "Birinchi versiya"','echo "v2" > app.js','git commit -am "Login qo‘shildi"','echo "v3" > app.js','git commit -am "Bug: login buzildi"'],dl:'Namunaviy tarixni yuklash (3 ta commit)',
+tasks:[{t:'<code>git log --oneline</code> bilan tarixni ko‘r',ck:R(/^git log/)},{t:'Faylni o‘zgartirib <code>git diff</code> yoz',ck:R(/^git diff/)},{t:'<code>git reset --soft HEAD~1</code> ni sinab ko‘r',ck:R(/^git reset --soft/)},{t:'<code>git reset --hard HEAD~1</code> ni sinab ko‘r, grafga qara',ck:R(/^git reset --hard/)},{t:'<code>git revert HEAD</code> bilan teskari commit yarat',ck:R(/^git revert/)}],
+q:{q:'main branchdagi jamoa allaqachon olgan xato commitni qaytarishning xavfsiz yo‘li qaysi?',o:['git reset --hard HEAD~1','git revert HEAD','Faylni qo‘lda o‘chirib tashlash'],a:1}},
+{n:4,t:'Branching va Merge',
+th:`<p>Branch — loyihaning parallel nusxasi. Asosiy kod (<code>main</code>) tegilmagan holda, yangi funksiyani alohida shoxda yozasan. Tayyor bo‘lsa, <code>merge</code> bilan qaytarasan. Startaplarda har bir feature uchun alohida branch ochiladi.</p>
+<ul><li><code>git branch nom</code> shox yaratadi, <code>git switch nom</code> unga o‘tadi (<code>-c</code> bilan ikkalasi birga).</li><li><code>git merge nom</code> shoxni hozirgi branchga qo‘shadi.</li><li>Agar main o‘zgarmagan bo‘lsa, Git shunchaki oldinga suradi (fast-forward). Ikkala tomon o‘zgargan bo‘lsa, merge commit yaratiladi.</li></ul>
+<p><b>Merge conflict</b> — ikkala branch bitta joyni turlicha o‘zgartirganda chiqadi. Git tanlay olmaydi, shuning uchun faylga <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code>, <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> markerlarini yozib, senga qoldiradi. Sen to‘g‘ri versiyani qoldirasan, markerlarni o‘chirasan, <code>git add</code> va <code>git commit</code> qilasan.</p>`,
+demo:['git init','echo "title = ‘Salom’" > app.js','git add .','git commit -m "Boshlang‘ich sahifa"','git switch -c feature','echo "title = ‘Assalomu alaykum’" > app.js','git commit -am "Sarlavha o‘zbekcha"','git switch main','echo "title = ‘Hello’" > app.js','git commit -am "Sarlavha inglizcha"'],dl:'Konflikt stsenariysini yuklash',
+tasks:[{t:'Yangi branch och: <code>git switch -c feature</code>',ck:R(/^git (switch -c|checkout -b|branch) \S+/)},{t:'<code>main</code> ga qayt: <code>git switch main</code>',ck:R(/^git (switch|checkout) main$/)},{t:'<code>git merge feature</code> ni bajar',ck:R(/^git merge \S+/)},{t:'Konfliktni qo‘lda hal qil va commit qil (stsenariyni yuklab ishlat)',ck:h=>h.includes('#resolved')}],
+q:{q:'Merge conflict qachon chiqadi?',o:['Ikki branch bitta joyni turlicha o‘zgartirganda','Branch nomi juda uzun bo‘lsa','Internet uzilib qolsa'],a:0}}
+];
+const LOCK=['GitHub va Remote ekotizimi','Open Source va jamoaviy ish','Pro-darajadagi vositalar','Real startap simulyatsiyasi'];
+const RANKS=[['Junior Git Developer',0],['Middle Git Developer',100],['Senior Git Architect',400]];
+let cur=0;
+
+/* ---------- UI ---------- */
+function toast(t){const e=$('#ts');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
+function gain(n,msg){P.xp+=n;save();toast('+'+n+' XP: '+msg);hud()}
+function hud(){let k=0;RANKS.forEach((r,i)=>{if(P.xp>=r[1])k=i});const nx=RANKS[k+1],lo=RANKS[k][1];
+  $('#rk').innerHTML='<b>'+RANKS[k][0]+'</b>';$('#xp').textContent=P.xp;$('#st').textContent=P.streak;$('#xb').style.width=(nx?Math.min(100,(P.xp-lo)/(nx[1]-lo)*100):100)+'%'}
+function prog(i){const m=M[i];let d=m.tasks.filter((t,k)=>P.done['m'+i+'t'+k]).length+(P.done['m'+i+'q']?1:0);return[d,m.tasks.length+1]}
+function nav(){$('#nav').innerHTML=M.map((m,i)=>{const[d,t]=prog(i);return '<button class="mod'+(i===cur?' on':'')+'" onclick="go('+i+')"><span class="num">'+m.n+'</span><span><b>'+m.t+'</b><i><u style="width:'+(d/t*100)+'%"></u></i></span></button>'}).join('')+
+  LOCK.map((t,i)=>'<button class="mod" disabled><span class="num">'+(i+5)+'</span><span><b>'+t+'</b><small>Keyingi qism</small></span></button>').join('')+
+  '<div class="soon">Practice Arena (5 ta mini-o‘yin) va sertifikat ham keyingi qismda ulanadi.</div>'}
+function lesson(){const m=M[cur],qd=P.done['m'+cur+'q'];
+  $('#les').innerHTML='<div class="tag">'+m.n+'-modul</div><h1>'+m.t+'</h1>'+m.th+
+  '<h3>Vazifalar: terminalda bajar</h3><ul class="tk">'+m.tasks.map((t,k)=>'<li class="'+(P.done['m'+cur+'t'+k]?'dn':'')+'"><span class="ck"></span><span>'+t.t+'</span></li>').join('')+'</ul>'+
+  (m.demo?'<button class="btn" onclick="demo()">'+m.dl+'</button>':'')+
+  '<h3>Bilimni tekshir</h3><p>'+m.q.q+'</p><div id="qz">'+m.q.o.map((x,i)=>'<button class="opt'+(qd&&i===m.q.a?' ok':'')+'" onclick="qa('+i+')">'+x+'</button>').join('')+'</div><p id="qm">'+(qd?'To‘g‘ri javob.':'')+'</p>'}
+function go(i){cur=i;nav();lesson();window.scrollTo({top:0})}
+function qa(i){const m=M[cur],b=document.querySelectorAll('#qz .opt');
+  if(i===m.q.a){b[i].className='opt ok';$('#qm').textContent='To‘g‘ri javob.';if(!P.done['m'+cur+'q']){P.done['m'+cur+'q']=1;gain(20,'savolga to‘g‘ri javob');nav()}}
+  else{b[i].className='opt no';$('#qm').textContent='Yana bir urinib ko‘r.'}}
+function ev(){let ch=0;M.forEach((m,i)=>m.tasks.forEach((t,k)=>{const key='m'+i+'t'+k;if(!P.done[key]&&t.ck(H)){P.done[key]=1;gain(15,t.t.replace(/<[^>]+>/g,''));ch=1}}));if(ch){nav();lesson()}}
+
+const T=$('#T');
+function pr(t,c){const d=document.createElement('div');d.className='ln '+(c||'');d.textContent=t;T.appendChild(d);T.scrollTop=T.scrollHeight}
+function prompt_(){$('#pm').textContent='~/loyiha'+(S.init?' ('+(S.det?S.head:S.head)+')':'')+' $'}
+function reset(){S=fresh();H=[];seen=new Set();T.innerHTML='';pr('git.academy terminal. Boshlash uchun: git init  (yordam: help)','mu');prompt_();draw()}
+function demo(){reset();M[cur].demo.forEach(c=>run(c));pr('Stsenariy tayyor. Grafga qara va vazifalarni bajar.','wr');prompt_();draw()}
+
+const LC=['#3fb950','#58a6ff','#d2a8ff','#ffa657','#ff7b72'];
+function draw(){
+  const g=$('#g'),ids=reach();
+  if(!ids.length){g.innerHTML='<div class="emp">Graf bo‘sh. <code>git init</code> yoz, fayl yarat va birinchi commitni qil: tugunlar shu yerda paydo bo‘ladi.</div>';return}
+  const names=(has(S.B,'main')?['main']:[]).concat(Object.keys(S.B).filter(k=>k!=='main')),lane={};let L=0;
+  names.forEach(b=>{let u=0;anc(S.B[b]).forEach(i=>{if(!(i in lane)){lane[i]=L;u=1}});if(u)L++});
+  if(S.det){let u=0;anc(S.head).forEach(i=>{if(!(i in lane)){lane[i]=L;u=1}});if(u)L++}
+  const X={};ids.forEach((i,k)=>X[i]=36+k*76);
+  const Y=i=>66+lane[i]*58,W=Math.max(300,60+ids.length*76),Ht=70+Math.max(1,L)*58+40,tags={};
+  names.forEach(b=>{(tags[S.B[b]]=tags[S.B[b]]||[]).push([(b===S.head&&!S.det?'HEAD → ':'')+b,b===S.head&&!S.det?1:0])});
+  if(S.det)(tags[S.head]=tags[S.head]||[]).push(['HEAD',1]);
+  let s='<svg width="'+W+'" height="'+Ht+'" viewBox="0 0 '+W+' '+Ht+'" role="img" aria-label="Git commit grafi">';
+  ids.forEach(i=>S.C[i].par.forEach((pp,k)=>{if(!(pp in X))return;const c=LC[lane[k?pp:i]%5];
+    s+='<path d="M'+X[i]+' '+Y(i)+' C'+(X[i]-38)+' '+Y(i)+' '+(X[pp]+38)+' '+Y(pp)+' '+X[pp]+' '+Y(pp)+'" fill="none" stroke="'+c+'" stroke-width="2" opacity=".8" stroke-dasharray="'+(k?'5 4':'0')+'"/>'}));
+  ids.forEach(i=>{const c=LC[lane[i]%5],isH=hd()===i;
+    s+='<g class="'+(seen.has(i)?'':'pop')+'"><circle cx="'+X[i]+'" cy="'+Y(i)+'" r="'+(isH?10:8)+'" fill="'+(isH?c:'#0d1117')+'" stroke="'+c+'" stroke-width="2.5"/>'+
+    '<text class="hs" x="'+X[i]+'" y="'+(Y(i)+26)+'" text-anchor="middle">'+i+'</text><text class="ms" x="'+X[i]+'" y="'+(Y(i)+39)+'" text-anchor="middle">'+esc(S.C[i].msg.slice(0,12))+(S.C[i].msg.length>12?'…':'')+'</text></g>';
+    (tags[i]||[]).forEach((t,k)=>{const w=t[0].length*7.2+16,y=Y(i)-34-k*22;
+      s+='<g class="pop"><rect x="'+(X[i]-w/2)+'" y="'+y+'" width="'+w+'" height="18" rx="9" fill="'+(t[1]?'#3fb950':'#1f6feb')+'" opacity=".95"/><text class="pt" x="'+X[i]+'" y="'+(y+13)+'" text-anchor="middle" fill="'+(t[1]?'#04170a':'#fff')+'">'+esc(t[0])+'</text></g>'})});
+  g.innerHTML=s+'</svg>';ids.forEach(i=>seen.add(i));g.scrollLeft=g.scrollWidth;
+}
+
+$('#in').addEventListener('keydown',e=>{
+  if(e.key==='ArrowUp'){if(hist.length){hi=Math.max(0,hi-1);e.target.value=hist[hi]||''}e.preventDefault();return}
+  if(e.key==='ArrowDown'){hi=Math.min(hist.length,hi+1);e.target.value=hist[hi]||'';e.preventDefault();return}
+  if(e.key!=='Enter')return;
+  const line=e.target.value.trim();e.target.value='';if(!line)return;
+  hist.push(line);hi=hist.length;pr('$ '+line,'cm');
+  const res=run(line);
+  if(res.clr)T.innerHTML='';
+  res.o.forEach(x=>pr(x[0],x[1]));
+  if(res.ok)H.push(line);
+  prompt_();draw();ev();
+});
+
+hud();nav();lesson();reset();
+</script>
+</body>
+</html>
